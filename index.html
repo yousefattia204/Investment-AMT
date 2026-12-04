@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Investment Formulas: Ch 7, Ch 10, Ch 9</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1c2233;--mut:#5b6478;--line:#dfe3ee;
+--b:#1d4ed8;--bb:#dbe7ff;--g:#047857;--gb:#d5f5e8;--o:#c2410c;--ob:#ffe6d3;--p:#7e22ce;--pb:#efdcff;--r:#be123c;--rb:#ffdde5;--y:#fff3b0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10131c;--card:#1a1f2d;--ink:#eef1f8;--mut:#a3adc2;--line:#2c3448;
+--b:#8fb4ff;--bb:#1c2d58;--g:#4ee0a8;--gb:#0d3a2c;--o:#ffab7a;--ob:#4a2412;--p:#d9a8ff;--pb:#3a1d58;--r:#ff8fa8;--rb:#4d1727;--y:#4a4210}}
+*{box-sizing:inherit}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Trebuchet MS","Segoe UI",Verdana,sans-serif}
+header{padding:22px 16px 8px;max-width:760px;margin:auto}
+h1{font-size:26px;margin:0 0 4px}header p{margin:0;color:var(--mut)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:8px;padding:10px 16px;max-width:760px;margin:auto;overflow-x:auto}
+nav a{flex:none;text-decoration:none;color:#fff;font-weight:700;padding:8px 14px;border-radius:99px}
+nav a:nth-child(1){background:var(--b)}nav a:nth-child(2){background:var(--g)}nav a:nth-child(3){background:var(--o)}
+nav a{color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav a{color:#10131c}}
+main{max-width:760px;margin:auto;padding:0 16px 40px}
+.ch{margin:26px 0 12px;padding:14px 16px;border-radius:16px;font-size:21px;font-weight:800}
+.c7{background:var(--bb);color:var(--b)}.c10{background:var(--gb);color:var(--g)}.c9{background:var(--ob);color:var(--o)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin:0 0 16px}
+.card h3{margin:0 0 10px;font-size:18px}
+.fm{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 8px;padding:16px 10px;border-radius:14px;background:var(--y);font-size:22px;font-weight:800;text-align:center}
+.fm .eq{font-size:26px}
+.t{display:inline-block;padding:2px 10px;border-radius:10px;color:var(--c);background:var(--cb)}
+.b1{--c:var(--b);--cb:var(--bb)}.g1{--c:var(--g);--cb:var(--gb)}.o1{--c:var(--o);--cb:var(--ob)}.p1{--c:var(--p);--cb:var(--pb)}.r1{--c:var(--r);--cb:var(--rb)}
+.f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;gap:2px}
+.f i{font-style:normal;padding:0 6px}.f i:first-child{border-bottom:3px solid var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;font-size:15px}
+.chips span{padding:4px 10px;border-radius:99px;font-weight:600;color:var(--c);background:var(--cb)}
+.ex{margin-top:12px;border-left:6px solid var(--g);background:var(--gb);border-radius:0 12px 12px 0;padding:10px 14px;font-size:16px}
+.ex b.k{color:var(--g)}
+.ex .n{font-weight:800}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.sig div{padding:12px;border-radius:12px;text-align:center;font-weight:800;color:var(--c);background:var(--cb)}
+.sig small{display:block;font-weight:600;color:var(--ink)}
+.steps{display:grid;gap:8px;margin-top:12px}
+.steps div{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--cb);color:var(--ink)}
+.steps em{flex:none;width:30px;height:30px;border-radius:50%;background:var(--c);color:var(--card);display:grid;place-items:center;font-style:normal;font-weight:800}
+.note{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--rb);color:var(--ink);font-size:16px;border:2px dashed var(--r)}
+.note b{color:var(--r)}
+.scale{display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:800;text-align:center}
+.scale div{flex:1;padding:12px 6px;border-radius:12px;color:var(--c);background:var(--cb)}
+.scale span{font-size:24px}
+</style></head><body>
+<header><h1>Investment Formulas</h1><p>Chapters 7, 10 and 9. Every formula is colored the same way as its letters, with a tiny example.</p></header>
+<nav><a href="#ch7">Ch 7 CAPM &amp; APT</a><a href="#ch10">Ch 10 Bonds</a><a href="#ch9">Ch 9 Technical</a></nav>
+<main>
+
+<div class="ch c7" id="ch7">Chapter 7: CAPM &amp; APT</div>
+
+<div class="card"><h3>1. Market risk premium</h3>
+<div class="fm"><span class="t b1">E(Rm)</span><span>−</span><span class="t g1">Rf</span><span class="eq">=</span><span class="t o1">A</span><span>×</span><span class="t p1">σ²m</span></div>
+<div class="chips"><span class="b1">E(Rm) = market expected return</span><span class="g1">Rf = risk-free rate</span><span class="o1">A = risk aversion</span><span class="p1">σ²m = market variance (σ × σ)</span></div>
+<div class="ex"><b class="k">Example:</b> Rf = 5%, A = 2, σ = 20% → <span class="n">E(Rm) = 5% + 2 × (0.20)² = 5% + 0.08 = 13%</span><br>To find A: <b>A = (E(Rm) − Rf) ÷ σ²m</b></div>
+<div class="note"><b>Remember:</b> More risk aversion → bigger premium. CAL = CML.</div></div>
+
+<div class="card"><h3>2. CAPM: the required return (the SML line)</h3>
+<div class="fm"><span class="t b1">E(Ri)</span><span class="eq">=</span><span class="t g1">Rf</span><span>+</span><span class="t o1">β</span><span>×</span><span>[</span><span class="t p1">E(Rm) − Rf</span><span>]</span></div>
+<div class="chips"><span class="b1">E(Ri) = required return (RRR)</span><span class="g1">Rf = risk-free</span><span class="o1">β = beta (risk of the stock)</span><span class="p1">E(Rm) − Rf = market premium</span></div>
+<div class="ex"><b class="k">Example:</b> premium = 8%, β = 1.25, Rf = 3%<br><span class="n">E(Rx) = 3% + 1.25 × 8% = 3% + 10% = 13%</span></div>
+<div class="note"><b>Remember:</b> Market beta is always 1.</div></div>
+
+<div class="card"><h3>3. Alpha: buy or sell?</h3>
+<div class="fm"><span class="t r1">α</span><span class="eq">=</span><span class="t b1">Expected return</span><span>−</span><span class="t g1">Required return (CAPM)</span></div>
+<div class="sig"><div class="g1">α &gt; 0<small>Underpriced · above SML · BUY</small></div><div class="r1">α &lt; 0<small>Overpriced · below SML · SELL</small></div></div>
+<div class="ex"><b class="k">Example:</b> expected 17%, CAPM says 15.6%<br><span class="n">α = 17% − 15.6% = +1.4% → underpriced → BUY</span></div></div>
+
+<div class="card"><h3>4. APT: two factors</h3>
+<div class="fm"><span class="t b1">E(Rp)</span><span class="eq">=</span><span class="t g1">Rf</span><span>+</span><span class="t o1">β1</span><span>[</span><span class="t p1">E(R1) − Rf</span><span>]</span><span>+</span><span class="t o1">β2</span><span>[</span><span class="t p1">E(R2) − Rf</span><span>]</span></div>
+<div class="ex"><b class="k">Example:</b> Rf = 4%, β1 = 0.5 with premium 6%, β2 = 0.75 with premium 8%<br><span class="n">E(Rp) = 4% + 0.5×6% + 0.75×8% = 4 + 3 + 6 = 13%</span></div>
+<div class="note"><b>Remember:</b> Efficient market = no mispricing = NO arbitrage.</div></div>
+
+<div class="card"><h3>5. APT arbitrage: who to sell, who to buy</h3>
+<div class="fm"><span>Premium</span><span class="eq">=</span><span class="f"><i><span class="t b1">E(R)</span> − <span class="t g1">Rf</span></i><i class="t o1">β</i></span></div>
+<div class="sig"><div class="r1">Lower premium<small>SELL (short)</small></div><div class="g1">Higher premium<small>BUY (long)</small></div></div>
+<div class="ex"><b class="k">Example:</b> Rf = 8%<br>A: (21 − 8) ÷ 1.3 = <span class="n">10%</span> &nbsp; B: (17 − 8) ÷ 0.7 = <span class="n">15.71%</span><br>10% &lt; 15.71% → <span class="n">sell A, buy B</span></div></div>
+
+<div class="ch c10" id="ch10">Chapter 10: Bond Prices &amp; Yields</div>
+
+<div class="card"><h3>1. Accrued interest → invoice price</h3>
+<div class="steps">
+<div class="b1"><em>1</em>Coupon payment (semiannual) = Par × rate ÷ 2</div>
+<div class="o1"><em>2</em>Accrued = Coupon × (days since last coupon ÷ days in period)</div>
+<div class="g1"><em>3</em>Invoice price = Quoted price + Accrued</div></div>
+<div class="fm" style="margin-top:12px"><span class="t g1">Invoice</span><span class="eq">=</span><span class="t b1">Quoted</span><span>+</span><span class="f"><i class="t o1">Coupon × days</i><i class="t o1">period days</i></span></div>
+<div class="ex"><b class="k">Example:</b> 8% coupon, par 1,000, 40 days, period 182.5, quoted 990<br>Coupon = 1,000×8%÷2 = 40 → Accrued = 40 × 40 ÷ 182.5 = <span class="n">8.77</span><br><span class="n">Invoice = 990 + 8.77 = 998.77</span></div>
+<div class="note"><b>Quotes:</b> 101:04 means 101 and 4/32 = 101.125% of par. If days are given in months, use months (2 ÷ 6).</div></div>
+
+<div class="card"><h3>2. Bond price</h3>
+<div class="fm"><span class="t b1">P</span><span class="eq">=</span><span class="t o1">C</span><span>×</span><span class="f"><i>1 − <span class="f" style="vertical-align:middle"><i>1</i><i>(1+r)<sup>T</sup></i></span></i><i class="t g1">r</i></span><span>+</span><span class="f"><i class="t p1">Par</i><i>(1+r)<sup>T</sup></i></span></div>
+<div class="chips"><span class="o1">C = coupon in $ (Par × coupon rate)</span><span class="g1">r = yield per period</span><span class="p1">Par = 1,000 unless told</span><span class="b1">T = number of periods</span></div>
+<div class="steps"><div class="b1"><em>!</em>Semiannual: C ÷ 2, r = YTM ÷ 2, T = years × 2</div></div>
+<div class="ex"><b class="k">Example (tiny):</b> par 100, coupon 10%, yield 10%, 2 years, annual<br>C = 10, r = 10%, T = 2 → price = <span class="n">100</span> (coupon = yield → price = par)<br><b class="k">Book example:</b> 8% coupon, 10 yrs, yield 6%, semiannual → C = 40, r = 3%, T = 20 → <span class="n">1,148.77</span></div>
+<div class="ex" style="border-color:var(--p);background:var(--pb)"><b class="k" style="color:var(--p)">Zero coupon:</b> C = 0, so price = Par ÷ (1+r)<sup>T</sup>. Example: 1,000 ÷ 1.05<sup>16</sup> = <span class="n">458.11</span></div></div>
+
+<div class="card"><h3>3. Premium or discount?</h3>
+<div class="sig"><div class="g1">Coupon &gt; YTM<small>PREMIUM · price above par · falls to par</small></div><div class="r1">Coupon &lt; YTM<small>DISCOUNT · price below par · rises to par</small></div></div>
+<div class="scale"><div class="b1">Yield ↑<br><span>→</span><br>Price ↓</div><div class="o1">Yield ↓<br><span>→</span><br>Price ↑</div></div>
+<div class="note"><b>More sensitive to rate changes:</b> longer maturity and lower coupon.</div></div>
+
+<div class="card"><h3>4. Current yield</h3>
+<div class="fm"><span class="t g1">Current yield</span><span class="eq">=</span><span class="f"><i class="t o1">Annual coupon $</i><i class="t b1">Bond price</i></span></div>
+<div class="ex"><b class="k">Example:</b> coupon 60, price 924.75 → <span class="n">60 ÷ 924.75 = 6.49%</span></div></div>
+
+<div class="card"><h3>5. Yield to maturity (YTM) and yield to call (YTC)</h3>
+<div class="steps">
+<div class="b1"><em>1</em>Pick a rate from the answer choices</div>
+<div class="o1"><em>2</em>Put it in the bond price formula</div>
+<div class="g1"><em>3</em>If price = given price, that rate is the YTM</div></div>
+<div class="note"><b>YTC:</b> same thing, but T = years until call date, and Par is replaced by the call price.</div>
+<div class="ex"><b class="k">Example:</b> 4% coupon, price 785, 5 yrs. Try r = 9.6%: price = <span class="n">785 ✓</span> → YTM = 9.6%</div></div>
+
+<div class="card"><h3>6. Holding period return (HPR) and capital gain</h3>
+<div class="fm"><span class="t r1">HPR</span><span class="eq">=</span><span class="f"><i><span class="t b1">P1</span> − <span class="t g1">P0</span></i><i class="t g1">P0</i></span><span>+</span><span class="f"><i class="t o1">Coupon</i><i class="t g1">P0</i></span></div>
+<div class="chips"><span class="g1">P0 = price now</span><span class="b1">P1 = price after the period</span><span class="o1">Capital gain yield = only the first part</span></div>
+<div class="ex"><b class="k">Example:</b> P0 = 980, P1 = 975, coupon 45<br><span class="n">(975 − 980) ÷ 980 + 45 ÷ 980 = −0.51% + 4.59% = 4.08%</span></div>
+<div class="note"><b>Tip:</b> to get P1, use the price formula with T − 1 years left and the new yield.</div></div>
+
+<div class="card"><h3>7. Realized compound yield</h3>
+<div class="steps">
+<div class="b1"><em>1</em>Sale price = price formula with years left after you sell</div>
+<div class="o1"><em>2</em>FV of coupons = C × [((1+r)<sup>T</sup> − 1) ÷ r], r = reinvestment rate</div>
+<div class="g1"><em>3</em>Proceeds = Sale price + FV of coupons</div></div>
+<div class="fm" style="margin-top:12px"><span class="t r1">y</span><span class="eq">=</span><span>(</span><span class="f"><i class="t g1">Proceeds</i><i class="t b1">Price paid</i></span><span>)</span><sup style="font-size:15px" class="t o1">1/T</sup><span>−</span><span>1</span></div>
+<div class="ex"><b class="k">Example:</b> 2-yr bond, coupon 100, held to maturity, reinvest at 8%, bought at 1,000<br>FV = 100 × (1.08² − 1) ÷ 0.08 = 208 → Proceeds = 1,000 + 208 = 1,208<br><span class="n">y = (1,208 ÷ 1,000)<sup>1/2</sup> − 1 = 9.91%</span></div>
+<div class="note"><b>Held to maturity?</b> Then sale price = Par (1,000).</div></div>
+
+<div class="ch c9" id="ch9">Chapter 9: Technical Analysis</div>
+
+<div class="card"><h3>1. Trin ratio</h3>
+<div class="fm"><span>Trin</span><span class="eq">=</span><span class="f"><i><span class="f"><i class="t r1">Volume declining</i><i class="t r1"># declining</i></span></i><i><span class="f"><i class="t g1">Volume advancing</i><i class="t g1"># advancing</i></span></i></span></div>
+<div class="sig"><div class="r1">Trin &gt; 1<small>Bearish · SELL</small></div><div class="g1">Trin &lt; 1<small>Bullish · BUY</small></div></div>
+<div class="ex"><b class="k">Example:</b> advances 1,606 (vol 712,318), declines 1,488 (vol 582,866)<br>Down side: 582,866 ÷ 1,488 = 391.7 &nbsp; Up side: 712,318 ÷ 1,606 = 443.5<br><span class="n">Trin = 391.7 ÷ 443.5 = 0.883 → below 1 → bullish, BUY</span><br><small>(The PDF prints 0.833, a small typo. The signal is the same.)</small></div>
+<div class="note"><b>Trin = 1:</b> no pattern. Trin is a <b>sentiment</b> indicator.</div></div>
+
+<div class="card"><h3>2. Market breadth</h3>
+<div class="fm"><span class="t b1">Breadth</span><span class="eq">=</span><span class="t g1">Advances</span><span>−</span><span class="t r1">Declines</span></div>
+<div class="fm" style="margin-top:10px"><span class="t p1">Cumulative breadth</span><span class="eq">=</span><span>add up each day’s breadth</span></div>
+<div class="sig"><div class="g1">Positive / rising<small>Bullish · BUY</small></div><div class="r1">Negative / falling<small>Bearish · SELL</small></div></div>
+<div class="ex"><b class="k">Example:</b> Thursday 1,736 − 1,394 = <span class="n">+342</span>; Friday 1,606 − 1,488 = <span class="n">+118</span><br>Cumulative = 342 + 118 = <span class="n">+460 → bullish</span></div>
+<div class="note"><b>Remember:</b> Breadth is a <b>market structure</b> indicator.</div></div>
+
+<div class="card"><h3>3. Quick rules (no math)</h3>
+<div class="steps">
+<div class="b1"><em>P</em>Dow Theory has 3 trends: primary (long), intermediate (short deviations), minor (daily noise)</div>
+<div class="g1"><em>S</em>Support: price floor, unlikely to fall below</div>
+<div class="r1"><em>R</em>Resistance: price ceiling, unlikely to rise above</div>
+<div class="o1"><em>H</em>Head and shoulders: SELL when price breaks the right shoulder line</div></div></div>
+
+</main></body></html>
